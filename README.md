@@ -39,7 +39,7 @@ MCF-10A cells treated with palbociclib (1 μM) or nocodazole (5 μM) for 24 h an
 
 ## Inputs
 
-The measured cells are not in the package. Download these three files into the package folder from the Synapse project (https://www.synapse.org/Synapse:syn55267562), folder "Data Analysis / MCF10A Data Analysis" (https://www.synapse.org/Synapse:syn68929701):
+The measured cells are not in the package. Download these three files into the package folder from the Synapse project (https://www.synapse.org/Synapse:syn55267562; original from: https://www.synapse.org/Synapse:syn22300771), folder "Data Analysis / MCF10A Data Analysis" (https://www.synapse.org/Synapse:syn68929701):
 
 | file | Synapse | MD5 of the file used here |
 |---|---|---|
@@ -47,7 +47,7 @@ The measured cells are not in the package. Download these three files into the p
 | `Indexes_MCF10a.mat` | syn64153528 | 74da375f8221c72ee312315746267b1e |
 | `markers_MCF10a.mat` | syn64153527 | 3c5b70ae996f46548f685364cb923064 |
 
-`data/workspaceCMDembedding_rng100.mat` (24 h plate) and `workspaceCMDembedding_rng100_48h.mat` (48 h plate) are CMD workspaces made with the code of Cortés-Ríos et al. (PLOS Comput Biol 2025, doi:10.1371/journal.pcbi.1012890), `CMD_selectedmarksMCF10a.m` (Synapse syn64927320, in the folder above; for the 48 h plate, the same code adapted to the 48 h wells). They keep only the variables that the code reads, and of `dataset` and `Indexes` only the rows of the drawn cells.
+`data/workspaceCMDembedding_rng100.mat` (24 h plate) and `workspaceCMDembedding_rng100_48h.mat` (48 h plate) are CMD workspaces made with the code of Cortés-Ríos et al. (PLOS Comput Biol 2025, doi:10.1371/journal.pcbi.1012890), `CMD_selectedmarksMCF10a.m` (Synapse syn64927320, in the folder above; for the 48 h plate, the same code adapted to the 48 h wells). 
 
 ## Reproducing the results
 
@@ -57,7 +57,7 @@ With the three files of measured cells in the package folder (see Inputs), open 
 run_all
 ```
 
-`run_all.m` runs the lines below in order (the lines with `--chunk` whole, the lines with `b` or `g` once for each value), prints each step with what it does, and stops at the first step that fails; `run_all(k)` starts again at step k. The MATLAB lines run in the same MATLAB session and the Python lines through `system`; if MATLAB does not find Python, write its full path at the top of `run_all.m`. A line can also be run on its own from the package folder.
+`run_all.m` runs the lines below in order, prints each step with what it does; `run_all(k)` starts again at step k. The MATLAB lines run in the same MATLAB session and the Python lines through `system`; if MATLAB does not find Python, write its full path at the top of `run_all.m`. A line can also be run on its own from the package folder.
 
 **Part 0 — inputs** (nothing in `data/` is written)
 
