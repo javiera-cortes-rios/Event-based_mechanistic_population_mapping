@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.asv
+results/
+outputs/
+dataset_MCF10a.mat
+Indexes_MCF10a.mat
+markers_MCF10a.mat

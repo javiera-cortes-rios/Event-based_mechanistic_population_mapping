@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Event-based mechanistic population mapping"
+abstract: "Event-based inference of heterogeneous response dynamics: code and inputs that reproduce the results, tables and figures of the manuscript."
+authors:
+  - family-names: "Cortés-Ríos"
+    given-names: "Javiera"
+  - family-names: "Rodriguez-Fernandez"
+    given-names: "Maria"
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/javiera-cortes-rios/Event-based_mechanistic_population_mapping"
