@@ -1,12 +1,14 @@
 function run_all(first)
-%RUN_ALL Runs every step of "Reproducing the results" in README.md, in order, and prints what each step does.
+% MATLAB R2024b, Dec. 2026
+%
+% Runs every step detailed in README.md
 %   run_all      runs steps 1 to 48: the MATLAB steps in this MATLAB session, each in its own workspace,
 %                and the Python steps through system(), with the Python of README.md (Requirements).
 %   run_all(k)   starts again at step k.
-%   It needs the three files of measured cells in the package folder (README.md, Inputs) and stops at the
-%   first step that fails. Results go to results/ and outputs/; the figures to outputs/figures/.
-python = 'python';   % if MATLAB does not find Python, write its full path here
+%   It needs the three files of measured cells in the package folder (README.md, Inputs) 
+%   Results go to results/ and outputs/; the figures to outputs/figures/.
 
+python = 'python';   % if MATLAB does not find Python, write its full path here
 if nargin < 1, first = 1; end
 root = fileparts(mfilename('fullpath'));
 cd(root);
@@ -16,7 +18,7 @@ for f = {'dataset_MCF10a.mat', 'Indexes_MCF10a.mat', 'markers_MCF10a.mat'}
 end
 steps = {
     % part 0 - inputs
-    'analysis/untreated_angle.py', 'CMD angle of the untreated 24 h cells, recomputed and checked against the stored one'
+    'analysis/untreated_angle.py', 'CMD angle of the untreated 24 h cells, recomputed and checked'
     % part 1 - division events and ODE parameter sets
     'matlab/simulate_division_events.m', 'division events of the virtual cells under each drug, with the estimated ODE set'
     'matlab/ode_initial_states.m', 'ODE state of each virtual cell at its starting phase'

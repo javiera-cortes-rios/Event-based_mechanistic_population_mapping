@@ -1,6 +1,23 @@
-# Event-based inference of heterogeneous response dynamics — code
+# Event-based inference of heterogeneous response dynamics
 
-It includes code and inputs that reproduce the results, tables and figures of the manuscript.
+## Overview
+
+Cells exposed to the same drug can respond differently, depending on their sensitivity and on their state when the treatment starts. Single-cell measurements record the resulting distribution of phenotypes, but not the histories that produced it. **Event-based mechanistic population mapping** infers how individual response properties vary across cells: it uses the timing of biological events to relate the dynamics predicted by a mechanistic model to measured population distributions, without modeling every measured variable. It combines three parts:
+
+1. **Mechanistic model.** Each simulated cell, defined by its initial state and its response properties (for example, drug sensitivity), follows its own trajectory and event history (for example, division and arrest).
+2. **Observation model.** The time since the preceding event and the time until the next one place the cell in the measured phenotypic space, through reference distributions characterized from the data. Both times are used because, under a perturbation, the time since an event need not reflect progress towards the next one.
+3. **Population model.** Each history is weighted by its relative frequency and its contribution to population growth. Comparing the predicted and measured distributions estimates the distribution of the response properties.
+
+Because the mechanistic dynamics are kept separate from their experimental representation, the approach can be adapted to other biological systems and types of measurements.
+
+### Application in this repository
+
+MCF-10A cells treated with palbociclib (1 μM) or nocodazole (5 μM) for 24 h and 48 h, with untreated cells as reference, measured by multiplexed immunofluorescence (Gaglia et al. 2022) and placed on a circular cell-cycle axis reconstructed from 12 markers. The event histories come from the cell-cycle ODE model calibrated by Cortés-Ríos et al. (2025), with its parameters held fixed; retention in mitosis under nocodazole and exit without division are added as an event rule.
+
+- **Fitted:** the 24 h distributions of the palbociclib- and nocodazole-treated cells, jointly.
+- **Inferred:** the distribution of palbociclib sensitivity, the distribution of mitotic retention duration under nocodazole, and three observation parameters shared by the two drugs.
+- **Predicted:** the 48 h distributions for both drugs, without refitting.
+- **Tested:** recovery of known distributions from synthetic data.
 
 ## Layout
 
@@ -22,7 +39,7 @@ It includes code and inputs that reproduce the results, tables and figures of th
 
 ## Inputs
 
-The measured cells are not in the package. Download these three files into the package folder from the Synapse project of Cortés-Ríos et al. 2025 (https://www.synapse.org/Synapse:syn55267562), folder "Data Analysis / MCF10A Data Analysis" (https://www.synapse.org/Synapse:syn68929701):
+The measured cells are not in the package. Download these three files into the package folder from the Synapse project (https://www.synapse.org/Synapse:syn55267562), folder "Data Analysis / MCF10A Data Analysis" (https://www.synapse.org/Synapse:syn68929701):
 
 | file | Synapse | MD5 of the file used here |
 |---|---|---|
@@ -60,8 +77,7 @@ python analysis/stable_cycle_rule.py                                    of the f
 run('matlab/simulate_ode_set_events.m')                                 division events of the virtual cells for the estimated ODE set and each kept set
 ```
 
-**Part 2 — results** (outputs in `results/`, `outputs/figures/S4_Fig` and `S7_Fig`; a line can start when the lines it depends on
-have finished)
+**Part 2 — results**
 
 ```
 python analysis/marker_states.py                                        marker thresholds: pRB, pHH3 (24 h and 48 h), DNA peaks and valley of each condition
@@ -139,4 +155,4 @@ The code written for this study is released under the MIT License (see `LICENSE.
 
 ## Use of AI tools
 
-The code in this package was written and revised with the assistance of Claude Code (Anthropic), an AI coding assistant. The authors reviewed all code, re-ran the package from its input files and tested the inference on synthetic data with known parameters (`analysis/synthetic_recovery.py`); they take full responsibility for the content of this package.
+Claude Code (Anthropic) was used to write the analysis code, including scripts for model fitting, computation of results, and figure generation. Claude was also used to assist in drafting and revising the manuscript and to check the text, code, and figures for consistency and errors. The authors reviewed all code, re-ran the analyses from the original input files, and reviewed and verified the manuscript and figures. All scientific interpretations and conclusions are those of the authors, who take full responsibility for the content of this article.
